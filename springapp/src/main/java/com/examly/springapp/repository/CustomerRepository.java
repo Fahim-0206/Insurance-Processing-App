@@ -8,6 +8,6 @@ import com.examly.springapp.model.Customer;
 @Repository
 public interface CustomerRepository extends JpaRepository <Customer,Long> {
 
-    Customer findByCustomerCustomerId(Long customerId);
+    // Customer findByCustomerCustomerId(Long customerId);
 
 }

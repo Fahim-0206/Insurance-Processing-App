@@ -10,6 +10,7 @@ import com.examly.springapp.model.Claim;
 @Repository
 public interface ClaimRepository extends JpaRepository<Claim, Long> {
 
-    List<Claim> findByCustomerCustomerId(Long customerId);
+    List<Claim> findByCustomerId(Long customerId);
+    // List<Claim> findByClaimStatus(Long customerId);
 
 }

@@ -9,18 +9,18 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.examly.springapp.model.Customer;
 import com.examly.springapp.service.CustomerService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import jakarta.validation.Valid;
 
 @RestController
 public class CustomerController {
-    CustomerService customerservice;
     @Autowired
+    CustomerService customerservice;
     @PostMapping("/api/customers")
     public ResponseEntity<Customer> createCustomer(@Valid @RequestBody Customer customer){
         Customer createdCustomer=customerservice.createCustomer(customer);
@@ -34,8 +34,8 @@ public class CustomerController {
     }
     
     @GetMapping("/api/customers/{customerId}")
-    public ResponseEntity<Optional<Customer>>erById(@PathVariable Long customerId){
-        Optional<Customer> customer=customerservice.getCustomerById(customerId);
+    public ResponseEntity<Customer>getCustomerById(@PathVariable Long customerId){
+       Customer customer=customerservice.getCustomerById(customerId);
         return ResponseEntity.ok(customer);
     }
 }

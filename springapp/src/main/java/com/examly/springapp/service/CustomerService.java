@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.examly.springapp.exception.ResourceNotFoundException;
 import com.examly.springapp.model.Claim;
 import com.examly.springapp.model.Customer;
 import com.examly.springapp.repository.CustomerRepository;
@@ -23,8 +24,9 @@ public class CustomerService {
         return customerRepository.findAll();
     }
 
-    public Optional<Customer> getCustomerById(Long customerId) {
-        return customerRepository.findById(customerId);
+    public Customer getCustomerById(Long customerId) {
+        return customerRepository.findById(customerId)
+        .orElseThrow(()->new ResourceNotFoundException("Customer not found"));
     }
 
 
