@@ -35,7 +35,7 @@ public class CustomerController {
     
     @GetMapping("/api/customers/{customerId}")
     public ResponseEntity<Customer>getCustomerById(@PathVariable Long customerId){
-       Customer customer=customerservice.getCustomerById(customerId);
+        Customer customer=customerservice.getCustomerById(customerId);
         return ResponseEntity.ok(customer);
     }
 }
