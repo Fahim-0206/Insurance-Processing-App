@@ -1,34 +1,58 @@
+/* src/components/CustomerList.css (Similar updates) */
 .form-container {
-  padding: 20px;
-  max-width: 800px;
+  padding: 30px;
+  max-width: 1000px;
   margin: 20px auto;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.5s ease;
 }
+
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   margin-top: 20px;
+  border-radius: 8px;
+  overflow: hidden;
 }
+
 th, td {
-  padding: 10px;
-  border: 1px solid #ddd;
+  padding: 15px;
   text-align: left;
+  border-bottom: 1px solid #ddd;
 }
+
 th {
-  background-color: #f4f4f4;
-}
-.btn-primary {
-  background-color: #007bff;
+  background: linear-gradient(90deg, #007bff, #00b4d8);
   color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 4px;
+  font-weight: bold;
+}
+
+tr:hover {
+  background: #f1f9ff;
   cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #007bff, #00b4d8);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s ease;
   margin-top: 20px;
 }
+
+.btn-primary:hover {
+  transform: scale(1.05);
+}
+
 .error {
-  color: red;
+  color: #dc3545;
   margin-top: 10px;
+  font-size: 0.9em;
 }

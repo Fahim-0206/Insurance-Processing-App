@@ -1,16 +1,118 @@
-.main-nav {
-  padding: 10px;
-  background: #f4f4f4;
-  margin-bottom: 20px;
+/* src/App.css (Updated global styles with creative, modern theme: Ocean blue gradients, sleek shadows, responsive design) */
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #e0f7fa, #ffffff); /* Soft blue-white gradient for calming insurance feel */
+  color: #333;
 }
-.app-content {
+
+.app-header {
+  background: linear-gradient(90deg, #007bff, #00b4d8); /* Vibrant blue gradient */
+  color: white;
   padding: 20px;
-  background: #f0f2f5;
-  min-height: calc(100vh - 60px);
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 1s ease-in-out; /* Subtle fade-in animation */
 }
+
+.header-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.header-content h1 {
+  font-size: 2.5em;
+  margin: 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); /* Shadow for depth */
+}
+
+.header-content p {
+  font-size: 1.2em;
+  margin: 5px 0 0;
+}
+
+.main-nav {
+  background: #ffffff;
+  padding: 10px 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: background 0.3s ease; /* Smooth hover effects */
+}
+
+.main-nav:hover {
+  background: #f8f9fa; /* Light hover background */
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.nav-link {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 15px;
+  border-radius: 20px; /* Rounded buttons */
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.nav-link:hover {
+  background: #007bff;
+  color: white;
+}
+
+.app-content {
+  padding: 40px 20px;
+  min-height: calc(100vh - 200px); /* Adjust for header/footer */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
 .home-container {
   text-align: center;
-  padding: 20px;
-  max-width: 600px;
-  margin: 0 auto;
+  padding: 40px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.5s ease; /* Slide-up animation for engagement */
+}
+
+.app-footer {
+  background: linear-gradient(90deg, #007bff, #00b4d8);
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-size: 0.9em;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.app-footer p {
+  margin: 5px 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .app-header h1 {
+    font-size: 2em;
+  }
 }

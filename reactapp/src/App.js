@@ -1,3 +1,4 @@
+// src/App.js (Updated with Header, Footer, and enhanced Navbar)
 import React from 'react';
 import { BrowserRouter as Router, Route, Link, Routes } from 'react-router-dom';
 import CustomerRegistration from './components/CustomerRegistration';
@@ -6,18 +7,27 @@ import ClaimList from './components/ClaimList';
 import CustomerList from './components/CustomerList';
 import ClaimDetail from './components/ClaimDetail';
 import CustomerDetail from './components/CustomerDetail';
+import './App.css'; // Import updated global CSS
 
 const App = () => (
   <Router>
+    <header className="app-header">
+      <div className="header-content">
+        <h1>InsureEase</h1>
+        <p>Your Trusted Insurance Claim Manager</p>
+      </div>
+    </header>
     <nav className="main-nav">
-      <Link to="/">Home</Link> | <Link to="/customers">Customers</Link> | 
-      <Link to="/new-customer">New Customer</Link> | <Link to="/claims">Claims</Link> | 
-      <Link to="/submit-claim">Submit Claim</Link>
+      <div className="nav-container">
+        <Link to="/" className="nav-link">Home</Link>
+        <Link to="/customers" className="nav-link">Customers</Link>
+        <Link to="/new-customer" className="nav-link">New Customer</Link>
+        <Link to="/claims" className="nav-link">Claims</Link>
+        <Link to="/submit-claim" className="nav-link">Submit Claim</Link>
+      </div>
     </nav>
-    <div className="app-content">
+    <main className="app-content">
       <Routes>
-        <Route path="/customer-details/:id" element={<CustomerDetail />} />
-        <Route path="/claim-details/:id" element={<ClaimDetail />} />
         <Route path="/new-customer" element={<CustomerRegistration />} />
         <Route path="/submit-claim" element={<ClaimSubmission />} />
         <Route path="/claims" element={<ClaimList />} />
@@ -31,7 +41,11 @@ const App = () => (
         <Route path="/customers" element={<CustomerList />} />
         <Route path="/customer-details/:id" element={<CustomerDetail />} />
       </Routes>
-    </div>
+    </main>
+    <footer className="app-footer">
+      <p>&copy; 2025 InsureEase. All rights reserved.</p>
+      <p>Powered by xAI & Grok</p>
+    </footer>
   </Router>
 );
 
