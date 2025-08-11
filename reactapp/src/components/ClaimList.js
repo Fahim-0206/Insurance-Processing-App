@@ -41,7 +41,7 @@ const ClaimList = () => {
       {message ? (
         <div className="error" data-testid="error-message">{message}</div>
       ) : claims.length === 0 ? (
-        <p>Loading...</p>
+        <p>No Claims Registered.</p>
       ) : (
         <table>
           <thead>

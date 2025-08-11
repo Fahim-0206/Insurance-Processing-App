@@ -44,7 +44,6 @@ const App = () => (
     </main>
     <footer className="app-footer">
       <p>&copy; 2025 InsureEase. All rights reserved.</p>
-      <p>Powered by xAI & Grok</p>
     </footer>
   </Router>
 );

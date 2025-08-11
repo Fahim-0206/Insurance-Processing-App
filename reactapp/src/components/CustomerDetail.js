@@ -25,7 +25,7 @@ const CustomerDetail = () => {
     fetchCustomer();
   }, [id]);
 
-  if (!customer) return <div className="form-container">Loading...</div>;
+  if (!customer) return <div className="form-container">No Customer Registered.</div>;
 
   return (
     <div className="form-container">
