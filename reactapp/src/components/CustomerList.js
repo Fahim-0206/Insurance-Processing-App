@@ -32,7 +32,7 @@ const CustomerList = () => {
       {message ? (
         <div className="error" data-testid="error-message">{message}</div>
       ) : customers.length === 0 ? (
-        <p>Loading...</p>
+        <p>No Customer Registered.</p>
       ) : (
         <table>
           <thead>
