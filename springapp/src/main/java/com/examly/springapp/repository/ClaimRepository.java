@@ -1,16 +1,13 @@
 package com.examly.springapp.repository;
 
-import java.util.List;
-
+import com.examly.springapp.model.Claim;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.examly.springapp.model.Claim;
+import java.util.List;
 
 @Repository
 public interface ClaimRepository extends JpaRepository<Claim, Long> {
-
+    List<Claim> findByStatus(String status);
     List<Claim> findByCustomerId(Long customerId);
-    // List<Claim> findByClaimStatus(Long customerId);
-
 }
