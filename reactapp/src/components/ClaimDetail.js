@@ -25,7 +25,7 @@ const ClaimDetail = () => {
     fetchClaim();
   }, [id]);
 
-  if (!claim) return <div className="form-container">Loading...</div>;
+  if (!claim) return <div className="form-container">No Claims Registered.</div>;
 
   return (
     <div className="form-container">
