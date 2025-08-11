@@ -25,10 +25,6 @@ public class ClaimController {
 
     @Autowired
     private ClaimService claimService;
-    // @GetMapping("/api/fetchstring")
-    // public String fetchString(){
-    //     return("Welcome");
-    // }
     @PostMapping("/api/claims")
     public ResponseEntity<Claim> createClaim(@Valid @RequestBody Claim claim){
         if(claim.getSubmissionDate()==null){
