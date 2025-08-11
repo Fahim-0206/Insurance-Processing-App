@@ -56,6 +56,13 @@ public class ClaimService {
 
     }
 
+    public List<Claim> getClaims(String status) {
+        if (status != null && !status.isEmpty()) {
+            return claimRepository.findByStatus(status);
+        }
+        return claimRepository.findAll();
+    }
+
 
 
     public Claim getClaimById(Long id) {

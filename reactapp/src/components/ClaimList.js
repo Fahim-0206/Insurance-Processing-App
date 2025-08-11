@@ -1,75 +1,60 @@
-import React, { useState, useEffect } from 'react';
-import './ClaimList.css';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from "react";
 
-const ClaimList = () => {
+function ClaimList() {
   const [claims, setClaims] = useState([]);
-  const [status, setStatus] = useState('ALL');
-  const [message, setMessage] = useState('');
-  const navigate = useNavigate();
+  const [filterStatus, setFilterStatus] = useState("");
 
   useEffect(() => {
-    const fetchClaims = async () => {
-      try {
-        const response = await fetch(`https://8080-daadeedcbecfdaacedbdfdaffabfbdede.premiumproject.examly.io/api/claims?status=${status}`);
-        if (response.ok) {
-          const data = await response.json();
-          setClaims(data);
-        } else {
-          setMessage('Error fetching claims');
-        }
-      } catch (error) {
-        setMessage('Network error occurred');
-      }
-    };
-    fetchClaims();
-  }, [status]);
+    fetchClaims(filterStatus);
+  }, [filterStatus]);
 
-  const handleRowClick = (claimId) => navigate(`/claim-details/${claimId}`);
+  const fetchClaims = async (status) => {
+    try {
+      const res = await fetch(`/api/claims${status ? `?status=${status}` : ""}`);
+      const data = await res.json();
+      setClaims(data);
+    } catch (error) {
+      console.error("Error fetching claims:", error);
+    }
+  };
 
   return (
-    <div className="form-container">
-      <h2>All Claims</h2>
-      <div className="filter-section">
-        <select value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="ALL">ALL</option>
-          <option value="PENDING">PENDING</option>
-          <option value="APPROVED">APPROVED</option>
-        </select>
-        <button className="btn-primary" onClick={() => navigate('/submit-claim')}>Submit New Claim</button>
+    <div>
+      <h2>Claim List</h2>
+      <div>
+        <button onClick={() => setFilterStatus("")}>All</button>
+        <button onClick={() => setFilterStatus("Approved")}>Approved</button>
+        <button onClick={() => setFilterStatus("Pending")}>Pending</button>
+        <button onClick={() => setFilterStatus("Rejected")}>Rejected</button>
       </div>
-      {message ? (
-        <div className="error" data-testid="error-message">{message}</div>
-      ) : claims.length === 0 ? (
-        <p>No Claims Registered.</p>
-      ) : (
-        <table>
-          <thead>
-            <tr>
-              <th>Claim ID</th>
-              <th>Customer Name</th>
-              <th>Claim Type</th>
-              <th>Amount</th>
-              <th>Status</th>
-              <th>Submission Date</th>
-            </tr>
-          </thead>
-          <tbody>
-            {claims.map(claim => (
-              <tr key={claim.id} onClick={() => handleRowClick(claim.id)} style={{ cursor: 'pointer' }}>
+      <table border="1" cellPadding="8" style={{ marginTop: "10px" }}>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer Name</th>
+            <th>Status</th>
+            <th>Claim Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          {claims.length > 0 ? (
+            claims.map((claim) => (
+              <tr key={claim.id}>
                 <td>{claim.id}</td>
-                <td>{claim.customerName}</td>
-                <td>{claim.claimType}</td>
-                <td>{claim.claimAmount}</td>
+                <td>{claim.customerName || "N/A"}</td>
                 <td>{claim.status}</td>
-                <td>{claim.submissionDate}</td>
+                <td>{claim.amount}</td>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+            ))
+          ) : (
+            <tr>
+              <td colSpan="4">No claims found</td>
+            </tr>
+          )}
+        </tbody>
+      </table>
     </div>
   );
-};
+}
 
 export default ClaimList;
