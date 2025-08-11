@@ -15,8 +15,7 @@ public class WebConfig {
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")
                         .allowedOrigins(
-                            "http://localhost:3000",
-                            "https://8081-daadeedcbecfdaacedbdfdaffabfbdede.premiumproject.examly.io"
+                            "http://localhost:3000", "https://8081-daadeedcbecfdaacedbdfdaffabfbdede.premiumproject.examly.io"
                         )
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*")
