@@ -8,6 +8,6 @@ import java.util.List;
 
 @Repository
 public interface ClaimRepository extends JpaRepository<Claim, Long> {
-    List<Claim> findByStatus(String status);
+    // List<Claim> findByStatus(String status);
     List<Claim> findByCustomerId(Long customerId);
 }
