@@ -32,7 +32,7 @@ const CustomerRegistration = () => {
       return;
     }
     try {
-      const response = await fetch('http://localhost:8081/api/customers', {
+      const response = await fetch('https://8080-daadeedcbecfdaacedbdfdaffabfbdede.premiumproject.examly.io/api/customers', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
