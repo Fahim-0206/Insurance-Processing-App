@@ -25,7 +25,7 @@ const App = () => (
     <header className="app-header">
       <div className="header-content">
         {/* <img src="/assets/logo.png" alt="InsureEase Logo" className="logo" /> */}
-        <h1>InsureEase</h1>
+        <h1>InsureApp</h1>
         <p>Your Trusted Insurance Claim Manager</p>
       </div>
     </header>
