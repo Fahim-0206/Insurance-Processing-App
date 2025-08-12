@@ -79,12 +79,12 @@ body {
 
 .app-content {
   padding: 40px 20px;
-  min-height: 397px; /* Adjust for header/footer */
+  min-height: 397px;
   max-width: 1200px;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.9); /* Semi-transparent white overlay for content readability */
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  /* background: rgba(255, 255, 255, 0.9); */
+  /* border-radius: 12px; */
+  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); */
 }
 
 .home-container {
