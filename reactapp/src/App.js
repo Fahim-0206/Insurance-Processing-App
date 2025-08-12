@@ -1,4 +1,4 @@
-// src/App.js (Updated with Header, Footer, and enhanced Navbar)
+// src/App.js
 import React from 'react';
 import { BrowserRouter as Router, Route, Link, Routes } from 'react-router-dom';
 import CustomerRegistration from './components/CustomerRegistration';
@@ -13,6 +13,7 @@ const App = () => (
   <Router>
     <header className="app-header">
       <div className="header-content">
+        <img src="/assets/logo.png" alt="InsureEase Logo" className="logo" />
         <h1>InsureEase</h1>
         <p>Your Trusted Insurance Claim Manager</p>
       </div>
