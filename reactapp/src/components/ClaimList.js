@@ -47,7 +47,7 @@ const ClaimList = () => {
           <thead>
             <tr>
               <th>Claim ID</th>
-              <th>Customer Name</th>
+              {/* <th>Customer Name</th> */}
               <th>Claim Type</th>
               <th>Amount</th>
               <th>Status</th>
@@ -58,7 +58,7 @@ const ClaimList = () => {
             {claims.map(claim => (
               <tr key={claim.id} onClick={() => handleRowClick(claim.id)} style={{ cursor: 'pointer' }}>
                 <td>{claim.id}</td>
-                <td>{claim.customerName}</td>
+                {/* <td>{claim.customerName}</td> */}
                 <td>{claim.claimType}</td>
                 <td>{claim.claimAmount}</td>
                 <td>{claim.status}</td>
