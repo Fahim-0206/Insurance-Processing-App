@@ -1,9 +1,8 @@
-/* src/App.css */
 body {
   margin: 0;
   font-family: 'Arial', sans-serif;
-  background: url('./assets/bg-image.jpg') no-repeat center center fixed; /* Path to your background image */
-  background-size: cover; /* Ensures the image covers the entire background */
+  background: url('./assets/bg-image.jpg') no-repeat center center fixed; 
+  background-size: cover; 
   color: #333;
 }
 
@@ -13,13 +12,13 @@ body {
   padding: 20px;
   text-align: center;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  animation: fadeIn 1s ease-in-out; /* Subtle fade-in animation */
+  animation: fadeIn 1s ease-in-out;
 }
 
 .logo {
-  max-width: 150px; /* Adjust size as needed */
+  max-width: 150px;
   height: auto;
-  margin-bottom: 10px; /* Space below logo */
+  margin-bottom: 10px; 
 }
 
 .header-content {
@@ -33,7 +32,7 @@ body {
 .header-content h1 {
   font-size: 2.5em;
   margin: 0;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); /* Shadow for depth */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); 
 }
 
 .header-content p {
@@ -42,17 +41,17 @@ body {
 }
 
 .main-nav {
-  background: rgba(255, 255, 255, 0.9); /* Semi-transparent white for readability over image */
+  background: rgba(255, 255, 255, 0.9); 
   padding: 10px 0;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   position: sticky;
   top: 0;
   z-index: 1000;
-  transition: background 0.3s ease; /* Smooth hover effects */
+  transition: background 0.3s ease;
 }
 
 .main-nav:hover {
-  background: rgba(248, 249, 250, 0.9); /* Light hover background */
+  background: rgba(248, 249, 250, 0.9); 
 }
 
 .nav-container {
@@ -68,7 +67,7 @@ body {
   text-decoration: none;
   font-weight: bold;
   padding: 10px 15px;
-  border-radius: 20px; /* Rounded buttons */
+  border-radius: 20px; 
   transition: background 0.3s ease, color 0.3s ease;
 }
 
@@ -82,18 +81,16 @@ body {
   min-height: 397px;
   max-width: 1200px;
   margin: 0 auto;
-  /* background: rgba(255, 255, 255, 0.9); */
-  /* border-radius: 12px; */
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .home-container {
   text-align: center;
   padding: 40px;
-  background: rgba(255, 255, 255, 0.95); /* Slightly more opaque for home content */
+  background: rgba(255, 255, 255, 0.95);
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  animation: slideUp 0.5s ease; /* Slide-up animation for engagement */
+  animation: slideUp 0.5s ease;
 }
 
 .app-footer {
@@ -119,7 +116,6 @@ body {
   to { transform: translateY(0); opacity: 1; }
 }
 
-/* Media queries for responsiveness */
 @media (max-width: 768px) {
   .nav-container {
     flex-direction: column;
@@ -129,6 +125,6 @@ body {
     font-size: 2em;
   }
   .logo {
-    max-width: 120px; /* Smaller logo on mobile */
+    max-width: 120px; 
   }
 }

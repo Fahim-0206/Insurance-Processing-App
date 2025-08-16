@@ -1,4 +1,3 @@
-// src/App.js
 import React from 'react';
 import { BrowserRouter as Router, Route, Link, Routes, useNavigate } from 'react-router-dom';
 import CustomerRegistration from './components/CustomerRegistration';
@@ -7,7 +6,7 @@ import ClaimList from './components/ClaimList';
 import CustomerList from './components/CustomerList';
 import ClaimDetail from './components/ClaimDetail';
 import CustomerDetail from './components/CustomerDetail';
-import './App.css'; // Import updated global CSS
+import './App.css'; 
 
 const Home = () =>{
   const navigate=useNavigate();
@@ -24,7 +23,6 @@ const App = () => (
   <Router>
     <header className="app-header">
       <div className="header-content">
-        {/* <img src="/assets/logo.png" alt="InsureEase Logo" className="logo" /> */}
         <h1>InsureApp</h1>
         <p>Your Trusted Insurance Claim Manager</p>
       </div>
