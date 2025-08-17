@@ -3,7 +3,9 @@ import axios from 'axios';
 const CustomerService = {
   fetchCustomers: async () => {
     try {
-      const response = await axios.get('http://localhost:8081/api/customers');
+      const response = await axios.get('https://8081-daadeedcbecfdaacedbdfdaffabfbdede.premiumproject.examly.io/api/customers', {
+        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+      });
       return response.data;
     } catch (error) {
       throw new Error('Failed to fetch customers');
@@ -11,7 +13,12 @@ const CustomerService = {
   },
   createCustomer: async (customer) => {
     try {
-      const response = await axios.post('http://localhost:8081/api/customers', customer);
+      const response = await axios.post('https://8081-daadeedcbecfdaacedbdfdaffabfbdede.premiumproject.examly.io/api/customers', customer, {
+        headers: { 
+          'Authorization': `Bearer ${localStorage.getItem('token')}`,
+          'Content-Type': 'application/json'
+        }
+      });
       return response.data;
     } catch (error) {
       throw new Error('Failed to create customer');
@@ -19,7 +26,9 @@ const CustomerService = {
   },
   updateCustomer: async (id, customer) => {
     try {
-      const response = await axios.put(`http://localhost:8081/api/customers/${id}`, customer);
+      const response = await axios.put(`https://8081-daadeedcbecfdaacedbdfdaffabfbdede.premiumproject.examly.io/api/customers/${id}`, customer, {
+        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+      });
       return response.data;
     } catch (error) {
       throw new Error('Failed to update customer');
