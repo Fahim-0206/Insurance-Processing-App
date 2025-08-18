@@ -12,8 +12,8 @@
 p {
   margin: 15px 0;
   font-size: 1.1em;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 10px;
+  /* border-bottom: 1px solid #eee;
+  padding-bottom: 10px; */
 }
 
 strong {

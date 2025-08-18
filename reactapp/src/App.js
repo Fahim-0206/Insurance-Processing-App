@@ -13,7 +13,7 @@ const App = () => (
   <Router>
     <header className="app-header">
       <div className="header-content">
-        <h1>InsureEase</h1>
+        <h1>InsureApp</h1>
         <p>Your Trusted Insurance Claim Manager</p>
       </div>
     </header>
