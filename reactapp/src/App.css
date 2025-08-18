@@ -1,29 +1,38 @@
-/* src/App.css (Updated global styles with creative, modern theme: Ocean blue gradients, sleek shadows, responsive design) */
 body {
   margin: 0;
   font-family: 'Arial', sans-serif;
-  background: linear-gradient(135deg, #e0f7fa, #ffffff); /* Soft blue-white gradient for calming insurance feel */
+  background: url('./assets/bg-image.jpg') no-repeat center center fixed; 
+  background-size: cover; 
   color: #333;
 }
 
 .app-header {
-  background: linear-gradient(90deg, #007bff, #00b4d8); /* Vibrant blue gradient */
+  background: linear-gradient(90deg, rgba(0, 123, 255, 0.9), rgba(0, 180, 216, 0.9)); /* Semi-transparent gradient for logo readability */
   color: white;
   padding: 20px;
   text-align: center;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  animation: fadeIn 1s ease-in-out; /* Subtle fade-in animation */
+  animation: fadeIn 1s ease-in-out;
+}
+
+.logo {
+  max-width: 150px;
+  height: auto;
+  margin-bottom: 10px; 
 }
 
 .header-content {
   max-width: 800px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .header-content h1 {
   font-size: 2.5em;
   margin: 0;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); /* Shadow for depth */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); 
 }
 
 .header-content p {
@@ -32,17 +41,17 @@ body {
 }
 
 .main-nav {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.9); 
   padding: 10px 0;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   position: sticky;
   top: 0;
   z-index: 1000;
-  transition: background 0.3s ease; /* Smooth hover effects */
+  transition: background 0.3s ease;
 }
 
 .main-nav:hover {
-  background: #f8f9fa; /* Light hover background */
+  background: rgba(248, 249, 250, 0.9); 
 }
 
 .nav-container {
@@ -58,7 +67,7 @@ body {
   text-decoration: none;
   font-weight: bold;
   padding: 10px 15px;
-  border-radius: 20px; /* Rounded buttons */
+  border-radius: 20px; 
   transition: background 0.3s ease, color 0.3s ease;
 }
 
@@ -69,24 +78,25 @@ body {
 
 .app-content {
   padding: 40px 20px;
-  min-height: calc(100vh - 200px); /* Adjust for header/footer */
+  min-height: 397px;
   max-width: 1200px;
   margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .home-container {
   text-align: center;
   padding: 40px;
-  background: white;
+  background: rgba(255, 255, 255, 0.95);
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  animation: slideUp 0.5s ease; /* Slide-up animation for engagement */
+  animation: slideUp 0.5s ease;
 }
 
 .app-footer {
   background: linear-gradient(90deg, #007bff, #00b4d8);
   color: white;
-  padding: 15px;
+  padding: 16px;
   text-align: center;
   font-size: 0.9em;
   box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
@@ -106,7 +116,6 @@ body {
   to { transform: translateY(0); opacity: 1; }
 }
 
-/* Media queries for responsiveness */
 @media (max-width: 768px) {
   .nav-container {
     flex-direction: column;
@@ -114,5 +123,8 @@ body {
   }
   .app-header h1 {
     font-size: 2em;
+  }
+  .logo {
+    max-width: 120px; 
   }
 }
