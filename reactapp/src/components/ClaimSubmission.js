@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import './ClaimSubmission.css';
-import { useNavigate } from 'react-router-dom';
+// import { useNavigate } from 'react-router-dom';
 
 const ClaimSubmission = () => {
   const [formData, setFormData] = useState({ customerId: '', claimType: 'Health', claimAmount: '', incidentDate: '', description: '' });
   const [customers, setCustomers] = useState([]);
   const [message, setMessage] = useState('');
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   useEffect(() => {
     const fetchCustomers = async () => {

@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import './CustomerRegistration.css';
-import { useNavigate } from 'react-router-dom';
+// import { useNavigate } from 'react-router-dom';
 
 const CustomerRegistration = () => {
   const [formData, setFormData] = useState({ name: '', email: '', phoneNumber: '', policyNumber: '' });
   const [message, setMessage] = useState('');
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
