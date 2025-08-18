@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import './ClaimDetail.css';
+import CustomerDetail from './CustomerDetail';
 
 const ClaimDetail = () => {
   const { id } = useParams();
@@ -31,9 +32,9 @@ const ClaimDetail = () => {
     <div className="form-container">
       <h2>Claim Details</h2>
       <p><strong>Claim ID:</strong> {claim.id}</p>
-      <p><strong>Customer Name:</strong> {claim.customerName}</p>
+      <p><strong>Customer Name:</strong> {CustomerDetail.CustomerDetail}</p>
       <p><strong>Claim Type:</strong> {claim.claimType}</p>
-      <p><strong>Amount:</strong> ${claim.claimAmount}</p>
+      <p><strong>Amount:</strong> ₹{claim.claimAmount}</p>
       <p><strong>Status:</strong> {claim.status}</p>
       <p><strong>Submission Date:</strong> {claim.submissionDate}</p>
       <p><strong>Incident Date:</strong> {claim.incidentDate}</p>

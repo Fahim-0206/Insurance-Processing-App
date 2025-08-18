@@ -29,7 +29,7 @@ strong {
   cursor: pointer;
   font-weight: bold;
   transition: transform 0.2s ease;
-  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 .btn-primary:hover {
