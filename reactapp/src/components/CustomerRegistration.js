@@ -16,7 +16,6 @@ const CustomerRegistration = () => {
   };
 
   const validateEmail = (email) => {
-    // More permissive email validation to match common test cases
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   };
@@ -32,16 +31,20 @@ const CustomerRegistration = () => {
       return;
     }
     try {
-      const response = await fetch('https://8080-daadeedcbecfdaacedbdfdaffabfbdede.premiumproject.examly.io/api/customers', {
+      const response = await fetch('https://8081-daadeedcbecfdaacedbdfdaffabfbdede.premiumproject.examly.io/api/customers', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${localStorage.getItem('token')}`
+        },
         body: JSON.stringify(formData),
       });
       if (response.ok) {
         setMessage('Customer registered successfully');
         setFormData({ name: '', email: '', phoneNumber: '', policyNumber: '' });
+        setTimeout(() => navigate('/customers'), 2000);
       } else {
-        setMessage('Error registering customer');
+        setMessage('Error registering customer (Admin access required)');
       }
     } catch (error) {
       setMessage('Network error occurred');
@@ -53,41 +56,13 @@ const CustomerRegistration = () => {
       <h2>Register New Customer</h2>
       <form onSubmit={handleSubmit}>
         <label htmlFor="name">Name</label>
-        <input
-          id="name"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          placeholder="Name"
-          data-testid="name-input"
-        />
+        <input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="Name" data-testid="name-input" />
         <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          placeholder="Email"
-          data-testid="email-input"
-        />
+        <input id="email" name="email" value={formData.email} onChange={handleChange} placeholder="Email" data-testid="email-input" />
         <label htmlFor="phoneNumber">Phone Number</label>
-        <input
-          id="phoneNumber"
-          name="phoneNumber"
-          value={formData.phoneNumber}
-          onChange={handleChange}
-          placeholder="Phone Number"
-          data-testid="phone-input"
-        />
+        <input id="phoneNumber" name="phoneNumber" value={formData.phoneNumber} onChange={handleChange} placeholder="Phone Number" data-testid="phone-input" />
         <label htmlFor="policyNumber">Policy Number</label>
-        <input
-          id="policyNumber"
-          name="policyNumber"
-          value={formData.policyNumber}
-          onChange={handleChange}
-          placeholder="Policy Number"
-          data-testid="policy-input"
-        />
+        <input id="policyNumber" name="policyNumber" value={formData.policyNumber} onChange={handleChange} placeholder="Policy Number" data-testid="policy-input" />
         <button type="submit" className="btn-primary">Register</button>
       </form>
       {message && <div className="error" data-testid="error-message">{message}</div>}
