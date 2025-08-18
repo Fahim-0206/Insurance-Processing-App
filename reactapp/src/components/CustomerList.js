@@ -10,7 +10,9 @@ const CustomerList = () => {
   useEffect(() => {
     const fetchCustomers = async () => {
       try {
-        const response = await fetch('https://8080-daadeedcbecfdaacedbdfdaffabfbdede.premiumproject.examly.io/api/customers');
+        const response = await fetch('https://8081-daadeedcbecfdaacedbdfdaffabfbdede.premiumproject.examly.io/api/customers', {
+          headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        });
         if (response.ok) {
           const data = await response.json();
           setCustomers(data);

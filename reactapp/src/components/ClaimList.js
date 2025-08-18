@@ -11,7 +11,9 @@ const ClaimList = () => {
   useEffect(() => {
     const fetchClaims = async () => {
       try {
-        const response = await fetch(`https://8080-daadeedcbecfdaacedbdfdaffabfbdede.premiumproject.examly.io/api/claims?status=${status}`);
+        const response = await fetch(`https://8081-daadeedcbecfdaacedbdfdaffabfbdede.premiumproject.examly.io/api/claims?status=${status}`, {
+          headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        });
         if (response.ok) {
           const data = await response.json();
           setClaims(data);
@@ -47,7 +49,6 @@ const ClaimList = () => {
           <thead>
             <tr>
               <th>Claim ID</th>
-              {/* <th>Customer Name</th> */}
               <th>Claim Type</th>
               <th>Amount</th>
               <th>Status</th>
@@ -58,7 +59,6 @@ const ClaimList = () => {
             {claims.map(claim => (
               <tr key={claim.id} onClick={() => handleRowClick(claim.id)} style={{ cursor: 'pointer' }}>
                 <td>{claim.id}</td>
-                {/* <td>{claim.customerName}</td> */}
                 <td>{claim.claimType}</td>
                 <td>{claim.claimAmount}</td>
                 <td>{claim.status}</td>

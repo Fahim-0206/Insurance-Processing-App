@@ -14,7 +14,8 @@ public class CustomerService {
     @Autowired
     CustomerRepository customerRepository;
 
-    public Customer createCustomer(Customer customer){
+    public Customer createCustomer(Customer customer) {
+        // Add password hashing if needed in the future
         return customerRepository.save(customer);
     }
 
@@ -24,8 +25,6 @@ public class CustomerService {
 
     public Customer getCustomerById(Long customerId) {
         return customerRepository.findById(customerId)
-        .orElseThrow(()->new ResourceNotFoundException("Customer not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Customer not found"));
     }
-
-
 }
